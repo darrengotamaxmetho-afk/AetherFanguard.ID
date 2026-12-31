@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AETHER FANGUARD</title>
+<style>
+:root{--bg:#090d16;--panel:#111827;--panel2:#172235;--line:#26354b;--text:#edf3ff;--muted:#9aabc3;--accent:#54c8ff;--green:#36d399}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#142c48 0,transparent 38%),var(--bg);color:var(--text);font:15px Arial,sans-serif}
+.wrap{max-width:1050px;margin:auto;padding:28px 18px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-size:25px;font-weight:800;letter-spacing:1.5px}.brand span{color:var(--accent)}.sub{color:var(--muted);margin-top:7px;font-size:13px}
+.pill{border:1px solid var(--line);background:#101b2b;color:var(--muted);padding:9px 13px;border-radius:20px;font-size:12px}
+.hero{margin:25px 0 20px;padding:23px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(120deg,#14263b,#101827 65%);display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap}
+.hero h1{font-size:23px;margin:0 0 8px}.hero p{color:var(--muted);margin:0;line-height:1.5}.status{color:var(--green);font-weight:700;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}.stat,.section,.item{background:var(--panel);border:1px solid var(--line);border-radius:14px}.stat{padding:16px}.stat b{font-size:21px;display:block;margin-bottom:5px}.stat small{color:var(--muted)}
+.section{padding:18px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}.section h2{font-size:17px;margin:0}.search{background:#0b1220;border:1px solid var(--line);border-radius:9px;padding:11px 12px;color:var(--text);min-width:210px;outline:none}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.item{padding:14px;display:flex;align-items:center;justify-content:space-between;gap:12px}.item strong{display:block;font-size:14px}.item small{display:block;color:var(--muted);margin-top:5px;font-size:12px}
+.switch{position:relative;width:43px;height:24px;flex:none}.switch input{opacity:0;width:0;height:0}.slider{position:absolute;inset:0;background:#344155;border-radius:20px;cursor:pointer;transition:.2s}.slider:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:white;border-radius:50%;transition:.2s}.switch input:checked+.slider{background:#1687b8}.switch input:checked+.slider:before{transform:translateX(19px)}
+.note{margin-top:16px;padding:13px 15px;border-radius:11px;background:#172235;color:#b9c8dc;font-size:12px;line-height:1.6;border:1px solid var(--line)}
+footer{text-align:center;color:#71839d;font-size:12px;margin-top:22px}
+@media(max-width:620px){.stats{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.brand{font-size:21px}.hero h1{font-size:20px}.search{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div><div class="brand">AETHER <span>FANGUARD</span></div><div class="sub">Panel kontrol komunitas • Owner: Darren</div></div><div class="pill">WEB DASHBOARD • v1.0</div></header>
+<section class="hero"><div><h1>Dashboard AETHER FANGUARD</h1><p>Kelola tampilan daftar fitur moderasi komunitas dalam satu panel.</p></div><div class="status">● Dashboard siap dibuka</div></section>
+<div class="stats"><div class="stat"><b id="total">14</b><small>Total fitur</small></div><div class="stat"><b id="active">0</b><small>Toggle aktif di halaman ini</small></div><div class="stat"><b>1.0.0</b><small>Versi dashboard</small></div></div>
+<section class="section"><div class="section-head"><h2>Daftar fitur</h2><input class="search" id="search" placeholder="Cari fitur..." oninput="filterItems()"></div>
+<div class="grid" id="features">
+<div class="item"><div><strong>Anti Link</strong><small>Pengaturan tautan grup</small></div><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+<div class="item"><div><strong>Anti Link GC</strong><small>Pengaturan tautan undangan grup</small></div><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+<div class="item"><div><strong>Anti Toxic</strong><small>Moderasi kata-kata kasar</small></div><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+<div class="item"><div><strong>Anti Sticker</strong><small>Pengaturan stiker di grup</small></div><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+<div class="item"><div><strong>Anti Flood</strong><small>Pengaturan pesan beruntun</small></div><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+<div class="item"><div><strong>Anti Spam</strong><small>Pengaturan pesan berulang</small></div><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+<div class="item"><div><strong>Anti Mention All</strong><small>Pengaturan mention massal</small></div><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+<div class="item"><div><strong>Anti Tag SW GC</strong><small>Pengaturan tag status ke grup</small></div><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+<div class="item"><div><strong>Anti SW GC</strong><small>Pengaturan kiriman status ke grup</small></div><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+<div class="item"><div><strong>Anti Remove</strong><small>Pengaturan perlindungan anggota</small></div><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+<div class="item"><div><strong>Welcome & Goodbye</strong><small>Pesan anggota masuk dan keluar</small></div><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+<div class="item"><div><strong>Auto Warn</strong><small>Peringatan otomatis (konsep)</small></div><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+<div class="item"><div><strong>Auto Mute</strong><small>Pengaturan pembatasan chat (konsep)</small></div><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+<div class="item"><div><strong>Auto Kick</strong><small>Pengaturan tindakan admin (konsep)</small></div><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+</div>
+<div class="note"><b>Catatan:</b> Tombol di halaman ini hanya untuk tampilan/demo dan tidak mengaktifkan fitur WhatsApp sungguhan. Agar bot bekerja, masih diperlukan program bot dan koneksi WhatsApp yang terpisah.</div>
+</section>
+<footer>© 2026 AETHER FANGUARD • Built for community management</footer>
+</div>
+<script>
+const checks=[...document.querySelectorAll('.switch input')];
+function update(){document.getElementById('active').textContent=checks.filter(x=>x.checked).length}
+checks.forEach(x=>x.addEventListener('change',update));
+function filterItems(){const q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('#features .item').forEach(el=>el.style.display=el.innerText.toLowerCase().includes(q)?'flex':'none')}
+</script>
+</body></html>
